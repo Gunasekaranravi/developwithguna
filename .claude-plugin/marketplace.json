@@ -1,0 +1,17 @@
+{
+  "name": "guna-video-skills",
+  "owner": { "name": "Guna (@develop.with.guna)" },
+  "metadata": { "description": "Video-making skills for Claude Code: Dodo Payments videos and @develop.with.guna reels, built with HyperFrames.", "version": "1.0.0" },
+  "plugins": [
+    {
+      "name": "dodo-video",
+      "source": "./plugins/dodo-video",
+      "description": "Dodo Payments videos: voice-led explainers (1280x1000 / 1:1), 16:9 founder videos with tweet + dashboard captures and optional Higgsfield character shots, patch clips for re-recorded lines, outro cards from storyboard images, SRT correction, animated infographics."
+    },
+    {
+      "name": "develop-with-guna",
+      "source": "./plugins/develop-with-guna",
+      "description": "Vertical 1080x1920 Tanglish reels for @develop.with.guna: keyword-timed motion graphics, real product pages and logos, follow/comment CTA, one-word English captions, patch clips."
+    }
+  ]
+}

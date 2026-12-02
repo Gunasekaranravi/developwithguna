@@ -1,0 +1,7 @@
+{
+  "name": "dodo-video",
+  "version": "1.0.0",
+  "description": "Dodo Payments video skills: explainers, founder videos, patches, outro cards, SRT fixes and infographics, built with HyperFrames in the Dodo house style.",
+  "author": { "name": "Guna (@develop.with.guna)" },
+  "keywords": ["video", "hyperframes", "motion-graphics", "dodo-payments", "srt"]
+}
