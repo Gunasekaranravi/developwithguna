@@ -1,0 +1,432 @@
+{
+ "_comment": "AI Wrapped reel (Dec 2026). Paths are relative to this file. Times come from the transcript of the face video.",
+ "face": "inputs/raw.mp4",
+ "duration": 25.0,
+ "face_offset": -190,
+ "accent": "#00E5FF",
+ "keyword_color": "#F5FF4A",
+ "avatar_letter": "G",
+ "scenes": [
+  {
+   "type": "video",
+   "src": "inputs/spotify-intro.mp4",
+   "start": 0,
+   "end": 2.0,
+   "tag": "Spotify Wrapped",
+   "tag_bg": "#1ED760",
+   "credit": "Footage: Spotify"
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c01.png",
+   "start": 2.0,
+   "end": 4.3
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c02.png",
+   "start": 4.3,
+   "end": 5.3
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c03.png",
+   "start": 5.3,
+   "end": 6.2
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c16.png",
+   "start": 6.2,
+   "end": 7.5
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c10.png",
+   "start": 7.5,
+   "end": 8.7
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c04.png",
+   "start": 8.7,
+   "end": 9.0
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c05.png",
+   "start": 9.0,
+   "end": 9.3
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c07.png",
+   "start": 9.3,
+   "end": 9.6
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c08.png",
+   "start": 9.6,
+   "end": 9.9
+  },
+  {
+   "type": "card",
+   "img": "inputs/cards/c13.png",
+   "start": 9.9,
+   "end": 10.2
+  },
+  {
+   "type": "screen",
+   "img": "inputs/chatgpt-settings.jpg",
+   "start": 10.2,
+   "end": 12.5,
+   "crumb": "ChatGPT › Settings › *Data controls",
+   "click": [
+    85,
+    588
+   ],
+   "click_at": 11.84
+  },
+  {
+   "type": "screen",
+   "img": "inputs/chatgpt-export.jpg",
+   "start": 12.5,
+   "end": 14.3,
+   "crumb": "Data controls › *Export data",
+   "click": [
+    1234,
+    346
+   ],
+   "click_at": 13.05
+  },
+  {
+   "type": "screen",
+   "img": "inputs/gmail-export-ready.jpg",
+   "start": 14.3,
+   "end": 16.1,
+   "crumb": "Check your mail › *from ChatGPT",
+   "click": [
+    381,
+    364
+   ],
+   "click_at": 15.5
+  },
+  {
+   "type": "site",
+   "img": "inputs/site.png",
+   "url": "ai-wrapped-wheat.vercel.app",
+   "start": 16.1,
+   "end": 18.6,
+   "click": [
+    1314,
+    343
+   ],
+   "click_at": 17.1,
+   "chip": "chatgpt-export.zip ✓"
+  },
+  {
+   "type": "row",
+   "start": 18.6,
+   "end": 21.3,
+   "waves": [
+    [
+     18.64,
+     [
+      "inputs/cards/c02.png",
+      "inputs/cards/c03.png",
+      "inputs/cards/c16.png"
+     ]
+    ],
+    [
+     19.95,
+     [
+      "inputs/cards/c10.png",
+      "inputs/cards/c13.png",
+      "inputs/cards/c17.png"
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "start": 21.3,
+   "end": 25.0,
+   "title": "Want the link?",
+   "word": "WRAPPED",
+   "type_at": 22.9,
+   "dm": "I'll DM you the link 📩",
+   "dm_at": 23.95
+  }
+ ],
+ "captions": [
+  [
+   0.0,
+   "There's a"
+  ],
+  [
+   0.18,
+   "Spotify"
+  ],
+  [
+   0.38,
+   "*Wrapped"
+  ],
+  [
+   0.76,
+   "for"
+  ],
+  [
+   1.3,
+   "*ChatGPT."
+  ],
+  [
+   2.04,
+   "Have you"
+  ],
+  [
+   2.4,
+   "checked it?"
+  ],
+  [
+   3.2,
+   "In that,"
+  ],
+  [
+   3.54,
+   "you can"
+  ],
+  [
+   4.0,
+   "check how many"
+  ],
+  [
+   4.38,
+   "*PROMPTS"
+  ],
+  [
+   5.0,
+   "you've sent,"
+  ],
+  [
+   5.14,
+   "how many"
+  ],
+  [
+   5.4,
+   "*CHATS"
+  ],
+  [
+   5.75,
+   "you've sent,"
+  ],
+  [
+   6.1,
+   "what's your"
+  ],
+  [
+   6.32,
+   "*AI PERSONALITY,"
+  ],
+  [
+   7.3,
+   "what's the"
+  ],
+  [
+   7.6,
+   "*TOPIC"
+  ],
+  [
+   7.9,
+   "you searched for,"
+  ],
+  [
+   8.8,
+   "etc."
+  ],
+  [
+   10.2,
+   "Click on"
+  ],
+  [
+   10.36,
+   "*ChatGPT"
+  ],
+  [
+   11.0,
+   "in your"
+  ],
+  [
+   11.84,
+   "*DATA CONTROLS"
+  ],
+  [
+   12.46,
+   "and"
+  ],
+  [
+   12.66,
+   "*EXPORT DATA"
+  ],
+  [
+   14.36,
+   "You'll get"
+  ],
+  [
+   15.02,
+   "a *ZIP *FILE"
+  ],
+  [
+   15.92,
+   "in your mail."
+  ],
+  [
+   16.2,
+   "Click that"
+  ],
+  [
+   16.4,
+   "zip file"
+  ],
+  [
+   16.72,
+   "and"
+  ],
+  [
+   17.24,
+   "enter it"
+  ],
+  [
+   17.76,
+   "on this *WEBSITE,"
+  ],
+  [
+   18.64,
+   "you'll get"
+  ],
+  [
+   19.24,
+   "a Spotify"
+  ],
+  [
+   19.62,
+   "*WRAPPED"
+  ],
+  [
+   20.0,
+   "for your"
+  ],
+  [
+   20.34,
+   "*ChatGPT."
+  ],
+  [
+   21.3,
+   "Want the"
+  ],
+  [
+   21.7,
+   "link to"
+  ],
+  [
+   21.95,
+   "that website?"
+  ],
+  [
+   23.02,
+   "Comment"
+  ],
+  [
+   23.14,
+   "*WRAPPED"
+  ],
+  [
+   23.96,
+   "I'll send"
+  ],
+  [
+   24.42,
+   "it to you."
+  ]
+ ],
+ "caption_ends": {
+  "2.4": 3.15,
+  "8.8": 9.6,
+  "12.66": 13.7,
+  "20.34": 21.25,
+  "21.95": 23.0
+ },
+ "sfx": [
+  {
+   "file": "inputs/sfx/pop.mp3",
+   "at": 4.3,
+   "onset": 0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "inputs/sfx/pop.mp3",
+   "at": 5.3,
+   "onset": 0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "inputs/sfx/pop.mp3",
+   "at": 6.2,
+   "onset": 0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "inputs/sfx/pop.mp3",
+   "at": 7.5,
+   "onset": 0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "inputs/sfx/pop.mp3",
+   "at": 18.64,
+   "onset": 0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "inputs/sfx/pop.mp3",
+   "at": 19.95,
+   "onset": 0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "inputs/sfx/pop.mp3",
+   "at": 23.95,
+   "onset": 0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "inputs/sfx/whoosh.mp3",
+   "at": 8.7,
+   "onset": 0.05,
+   "vol": 0.3
+  },
+  {
+   "file": "inputs/sfx/whoosh.mp3",
+   "at": 10.2,
+   "onset": 0.05,
+   "vol": 0.3
+  },
+  {
+   "file": "inputs/sfx/whoosh.mp3",
+   "at": 16.1,
+   "onset": 0.05,
+   "vol": 0.3
+  },
+  {
+   "file": "inputs/sfx/whoosh.mp3",
+   "at": 21.3,
+   "onset": 0.05,
+   "vol": 0.3
+  },
+  {
+   "file": "inputs/sfx/cork.mp3",
+   "at": 17.3,
+   "vol": 0.5
+  }
+ ]
+}

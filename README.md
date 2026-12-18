@@ -11,6 +11,7 @@ Two packs of Claude Code skills that make finished motion-graphics videos from a
 | | `dodo-srt-fix` | Checks an SRT against the audio, saves "… corrected.srt" in the same format; one-word captions |
 | | `dodo-infographic` | Standalone animated infographic + final still |
 | **develop-with-guna** | `guna-reel` | Vertical 1080×1920 Tanglish reel: keyword-timed scenes, theme colours, real product pages and logos, follow/comment CTA, one-word English captions, patch clips |
+| | `guna-split-reel` | Raw face-cam → 40/60 split-screen reel: real screens on top (story cards, brand footage, settings and website screenshots with a cursor that clicks the option), you below to the shoulders, captions on the seam, comment-keyword CTA. One `reel.json` drives it; works from the Claude mobile app too |
 
 Every skill works the same way: **transcribe → plan (you approve) → build → check → snapshot review → render → deliver** (`brag.mp4`, `brag-sfx-only.mp4`, a poster baked in as frame 0, and `share-copy.txt`).
 
