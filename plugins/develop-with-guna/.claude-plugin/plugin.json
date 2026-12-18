@@ -1,7 +1,7 @@
 {
   "name": "develop-with-guna",
-  "version": "2.0.0",
-  "description": "Split-screen talking-head reels for @develop.with.guna, built with HyperFrames: 40/60 layout, real screen recordings and screenshots on top with cursor clicks, face below, seam captions, comment-keyword CTA.",
+  "version": "3.0.0",
+  "description": "Edit a raw face-cam video into a 40/60 split-screen reel like the AI Wrapped reel. Analyses the video and verifies every input with you before editing.",
   "author": {
     "name": "Guna (@develop.with.guna)"
   },

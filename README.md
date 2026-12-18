@@ -1,78 +1,67 @@
-# Guna's video skills for Claude Code
+# guna-split-reel: edit any face-cam video like the AI Wrapped reel
 
-Two packs of Claude Code skills that make finished motion-graphics videos from a voiceover. They're built on [HyperFrames](https://hyperframes.dev) (HTML → MP4) and follow the exact workflow and house style used for Dodo Payments videos and @develop.with.guna reels.
+A Claude Code skill for **@develop.with.guna**. You give it a raw talking-head video, and you get back a finished vertical reel in the same style as the AI Wrapped reel:
 
-| Pack | Skill | What you get |
-|---|---|---|
-| **dodo-video** | `dodo-explainer` | Voice-led explainer, 1280×1000 white dot grid (or 1:1), real logos and screenshots, seamless scenes |
-| | `dodo-founder-video` | 16:9 founder/story video: real tweet recreated, live dashboard captures, optional Higgsfield character shots from a character sheet |
-| | `dodo-video-patch` | Re-recorded line → finds the changed part of the audio → drop-in clip + Premiere cut points |
-| | `dodo-outro-card` | Outro from a storyboard image: blue-screen tiles for your footage, typing text, CTA, Dodo logo (MP4, silent MP4, ProRes) |
-| | `dodo-srt-fix` | Checks an SRT against the audio, saves "… corrected.srt" in the same format; one-word captions |
-| | `dodo-infographic` | Standalone animated infographic + final still |
-| **develop-with-guna** | `guna-split-reel` | Raw face-cam → 40/60 split-screen reel: real screens on top (screen recordings, story cards, brand footage, settings and website screenshots with a cursor that clicks the option), you below to the shoulders, captions on the seam, comment-keyword CTA. One `reel.json` drives it; self-contained, works from the Claude mobile app too |
+- **Top 40%:** the real screens you talk about, changing on your words. That means screen recordings, screenshots where a cursor moves to and **clicks the exact option**, story cards, and the brand's own footage.
+- **Bottom 60%:** you, from your hair down to your shoulders.
+- **On the seam:** captions of 1–3 words per beat, with keywords in yellow.
+- **Ending:** "Want the link?", a comment box typing your keyword, and an "I'll DM you the link" pill.
+- **Audio:** your voice, mastered to −14 LUFS.
 
-Every skill works the same way: **transcribe → plan (you approve) → build → check → snapshot review → render → deliver** (`brag.mp4`, `brag-sfx-only.mp4`, a poster baked in as frame 0, and `share-copy.txt`).
+## How to use it (one-shot)
 
-## Install
-
-In Claude Code:
-
+### 1. Install, once
+In Claude Code (desktop, web or the Claude app):
 ```text
 /plugin marketplace add Gunasekaranravi/developwithguna
-/plugin install dodo-video@guna-video-skills
 /plugin install develop-with-guna@guna-video-skills
 ```
+To get updates later, run `/plugin marketplace update guna-video-skills`.
 
-Or copy a skill folder into `~/.claude/skills/`. For dodo-video skills, copy the pack's `shared/` folder next to it too, as `~/.claude/skills/<skill>/../../shared` (they look for the kit two levels up). `guna-split-reel` needs nothing else.
+### 2. Start
+Attach or point to your raw video and say:
+> /guna-split-reel edit this video like the Wrapped reel
+
+### 3. Claude analyses, then checks with you before editing anything
+It reads the whole video first: length and framing, the full transcript with word timings, the steps you explain, the comment keyword, and anything private on screen. Then it shows you a **brief**, one row per beat:
+
+| Time | What you say | What shows on top | Source | Status |
+|---|---|---|---|---|
+
+Answer its one round of questions:
+- **Fix the transcript:** correct any wrong words (for example "rap" → WRAPPED).
+- **Send each screen it marks "need from you":** a screen recording or a screenshot, plus the button it should click. On desktop it can capture the pages from your signed-in Chrome instead (look only, never pressing anything).
+- **Brand footage:** OK it, or say no. It uses the brand's official media kit and adds a credit.
+- **Result cards:** pick which ones to show at the end.
+- **Comment keyword and DM line:** spelled exactly.
+- **SFX and trimming:** whether to add SFX and trim dead air, plus the output name.
+
+It verifies every file and every click position before it starts editing, and waits for your **go**.
+
+### 4. You get the reel
+`<name>.mp4` (1080×1920). For changes, just say what and where ("at 12 s click Export instead"). Each change comes back as a new file (`-v2`, `-v3`, …), and your raw video is never touched.
+
+## What to prepare
+| Need | Tip |
+|---|---|
+| Raw face-cam video, vertical | Leave a little room above your head. The frame shows down to your shoulders |
+| A screen recording or screenshot for each step you explain | Recordings are best when movement explains the step; a screenshot is enough for one click |
+| Result or story images (optional) | Shown three at a time when you say "you'll get all this" |
+| Your comment keyword | Said at the end ("comment WRAPPED") |
+
+**On your phone:**
+- Put the video and recordings in a **private** repo of yours (not this one), or attach them in the chat. GitHub uploads cap at 25 MB, so export a smaller copy if needed.
+- Claude commits the finished MP4 to a branch there, and you download it from the GitHub app.
+- Your SFX library lives on your Mac, so phone edits come without SFX unless you upload the sounds.
 
 ## Requirements
+Node 20+ (`npx hyperframes` installs itself), ffmpeg and Python 3. Claude in Chrome is optional, for capturing real pages on desktop.
 
-| Tool | Why | Check |
-|---|---|---|
-| Node 20+ and `npx hyperframes` | builds and renders the videos | `npx hyperframes --version` |
-| ffmpeg / ffprobe | encoding, loudness, poster, audio diff | `ffmpeg -version` |
-| Python 3 | build scripts and helpers (standard library only) | `python3 --version` |
-| HyperFrames Claude skills (recommended) | the composition rules | `npx hyperframes skills` |
-| Claude in Chrome (optional) | real dashboard, tweet and Instagram captures in your signed-in browser | |
-| Higgsfield CLI (optional) | character shots for founder videos (uses your credits; the skill estimates cost first) | `higgsfield account status` |
-
-**Sound effects aren't included.** Keep your own SFX library in a folder and pass it when starting a project. The build scripts look for names like `hit`, `pop`, `click`, `swl`, `swq`, `typing07`, `digits`, `ding`, `boom`, `riser`, `textpop`, `stdswoosh`, `swipe`, `wrong`, `correct`, `page`, `tick`, `stampfail`. Rename your files to match, or edit the cue sheet in `build.py`.
-
-## Start a video
-
-Just talk to Claude Code:
-
-> make an explainer from ~/Downloads/v1.mp3 in the 1280×1000 dotted frame
-
-> /brag this reel audio ~/Guna/Zoho_catalyst/out/cat.mp3, red blue white theme
-
-> check the spelling of ~/Downloads/v1.srt against the audio and save the corrected one in the Dodo folder
-
-The kit scripts (in `plugins/<pack>/shared/scripts/`) can also be run by hand:
-
-```bash
-bash new_project.sh Output/my-video explainer voice.mp3 ~/SFX     # explainer | square | landscape | vertical | dark
-python3 logos.py Output/my-video/composition/assets/img supabase claude slack
-bash check.sh Output/my-video/composition
-bash snap.sh Output/my-video/composition "2 8 15 30" /tmp/sheet.jpg
-bash render.sh Output/my-video/composition 2.5 -15
-python3 audio_diff.py old.mp3 new.mp3
-python3 srt_tools.py show file.srt
+## What's in this repo
 ```
-
-## What's in the kit
-
-```text
-plugins/<pack>/shared/
-├── house-style.md / channel-style.md   colours, type, motion, what was rejected
-├── workflow.md                         plan → approve → build → check → render → deliver
-├── gotchas.md                          failures that came up and their fixes
-├── fonts/                              Bricolage Grotesque, Inter, Plex Mono, Instrument Serif (OFL)
-├── img/                                Dodo logo (dark + light) / @develop.with.guna handle
-├── templates/                          template.html + build.py (frame, kit CSS, helpers, SFX cue sheet)
-└── scripts/                            new_project, check, snap, sheet, render, bake_poster,
-                                        transcribe, audio_diff, srt_tools, logos
+.claude-plugin/marketplace.json                     install entry
+plugins/develop-with-guna/skills/guna-split-reel/
+  SKILL.md             the full flow: analyse → brief and verify → edit → check → render
+  scripts/split_reel.py   builds the reel from one reel.json (scenes, clicks, captions, SFX)
+  reel.example.json       the AI Wrapped reel itself, as a working example
 ```
-
-Fonts licence and brand-asset note: see `FONTS-LICENSE.md`.

@@ -4,19 +4,14 @@
     "name": "Guna (@develop.with.guna)"
   },
   "metadata": {
-    "description": "Video-making skills for Claude Code: Dodo Payments videos and @develop.with.guna reels, built with HyperFrames.",
-    "version": "2.0.0"
+    "description": "guna-split-reel: edit any face-cam video into a 40/60 split-screen reel like the AI Wrapped reel.",
+    "version": "3.0.0"
   },
   "plugins": [
     {
-      "name": "dodo-video",
-      "source": "./plugins/dodo-video",
-      "description": "Dodo Payments videos: voice-led explainers (1280x1000 / 1:1), 16:9 founder videos with tweet + dashboard captures and optional Higgsfield character shots, patch clips for re-recorded lines, outro cards from storyboard images, SRT correction, animated infographics."
-    },
-    {
       "name": "develop-with-guna",
       "source": "./plugins/develop-with-guna",
-      "description": "40/60 split-screen talking-head reels for @develop.with.guna: real screen recordings, screenshots with cursor clicks, story cards and brand footage on top, face below, seam captions, comment CTA."
+      "description": "Edit a raw face-cam video into a 40/60 split-screen reel like the AI Wrapped reel: real screen recordings and screenshots with cursor clicks on top, you below, seam captions, comment CTA. Analyses the video and verifies every input with you before editing."
     }
   ]
 }
