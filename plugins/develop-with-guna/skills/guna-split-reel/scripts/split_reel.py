@@ -102,6 +102,33 @@ for i, s in enumerate(C["scenes"]):
                 H.append(f'<div id="{p}z" class="chip" style="left:{cx:.0f}px;top:{cy:.0f}px">{s["chip"]}</div>')
                 A(f'tl.fromTo("#{p}z",{{scale:0.4,opacity:0}},{{scale:1,opacity:1,duration:0.4,ease:"back.out(2)"}},{float(s.get("click_at"))+0.2});')
         H.append('</div>')
+    elif T == "recording":  # a real screen recording of the step, trimmed to the words, optional cursor clicks on top
+        iw, ih = size(s["src"]); v = put(s["src"], "video")
+        has_crumb = bool(s.get("crumb"))
+        box_top = 240 if has_crumb else 40
+        k = min(1040 / iw, (TOP_H - box_top - 30) / ih)
+        left, top = (W - iw * k) / 2, box_top
+        H.append(f'<div id="{p}" class="clip scene dark" data-start="{t0}" data-duration="{d}" data-track-index="1">')
+        if has_crumb:
+            H.append(f'<div id="{p}t" class="crumb">{crumb(s["crumb"])}</div>')
+            A(f'tl.fromTo("#{p}t",{{y:-30,opacity:0}},{{y:0,opacity:1,duration:0.35,ease:"power3.out"}},{t0+0.05});')
+        H.append(f'<div id="{p}f" class="recframe" style="left:{left:.0f}px;top:{top}px;width:{iw*k:.0f}px;height:{ih*k:.0f}px"></div>')
+        A(f'tl.fromTo("#{p}f",{{y:50,opacity:0}},{{y:0,opacity:1,duration:0.4,ease:"power3.out"}},{t0});')
+        H.append('</div>')
+        # the <video> is timed itself (a clip) and sits above the scene frame; never time both it and a wrapper
+        H.append(f'<video id="{p}v" class="clip rec" src="{v}" data-start="{t0}" data-duration="{d}" data-media-start="{s.get("media_start",0)}" '
+                 f'data-track-index="2" muted playsinline style="left:{left:.0f}px;top:{top}px;width:{iw*k:.0f}px;height:{ih*k:.0f}px"></video>')
+        clicks = s.get("clicks", [])
+        if clicks:
+            H.append(f'<div id="{p}cw" class="clip curlayer" data-start="{t0}" data-duration="{d}" data-track-index="3">')
+            prev_t = t0 + 0.2
+            for ci, ck in enumerate(clicks):
+                to = (left + ck["xy"][0] * k, top + ck["xy"][1] * k)
+                cursor(f"{p}c{ci}", to, prev_t, float(ck["at"]))
+                if ci + 1 < len(clicks):   # hide this cursor when the next one takes over
+                    A(f'tl.to("#{p}c{ci}cu",{{opacity:0,duration:0.05}},{float(ck["at"])+0.3:.2f});')
+                prev_t = float(ck["at"]) + 0.3
+            H.append('</div>')
     elif T == "row":       # result cards, 3 at a time, popping in one after another
         H.append(f'<div id="{p}" class="clip scene dark" data-start="{t0}" data-duration="{d}" data-track-index="1">')
         waves = s["waves"]
@@ -161,6 +188,9 @@ CSS = f'''*{{margin:0;padding:0;box-sizing:border-box}}
 .url{{position:absolute;left:40px;top:150px;width:1000px;height:64px;border-radius:32px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 26px;font-size:30px;font-weight:700;color:#222}}
 .url i{{width:16px;height:16px;border-radius:50%;background:#d9d6cf;display:block}}.url span{{margin-left:14px}}
 .cur{{position:absolute;left:0;top:0;width:58px;height:58px;z-index:6}}
+.recframe{{position:absolute;border-radius:18px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}}
+.rec{{position:absolute;border-radius:18px;object-fit:contain;z-index:2}}
+.curlayer{{position:absolute;left:0;top:0;width:{W}px;height:{TOP_H}px;z-index:7}}
 .ripple{{position:absolute;left:0;top:0;width:80px;height:80px;border-radius:50%;border:5px solid {ACC};z-index:5;opacity:0}}
 .chip{{position:absolute;width:340px;height:70px;border-radius:16px;background:{KEY};color:#111;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;white-space:nowrap;z-index:4}}
 .rcard{{position:absolute;top:95px;width:330px;height:587px;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.55)}}

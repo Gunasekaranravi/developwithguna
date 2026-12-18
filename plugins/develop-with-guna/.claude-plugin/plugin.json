@@ -1,7 +1,7 @@
 {
   "name": "develop-with-guna",
-  "version": "1.1.0",
-  "description": "Vertical Tanglish reels for @develop.with.guna, built with HyperFrames: keyword-timed motion-graphic reels, and split-screen talking-head reels (screens on top with cursor clicks, face below, seam captions, comment CTA).",
+  "version": "2.0.0",
+  "description": "Split-screen talking-head reels for @develop.with.guna, built with HyperFrames: 40/60 layout, real screen recordings and screenshots on top with cursor clicks, face below, seam captions, comment-keyword CTA.",
   "author": {
     "name": "Guna (@develop.with.guna)"
   },

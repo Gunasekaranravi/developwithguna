@@ -10,8 +10,7 @@ Two packs of Claude Code skills that make finished motion-graphics videos from a
 | | `dodo-outro-card` | Outro from a storyboard image: blue-screen tiles for your footage, typing text, CTA, Dodo logo (MP4, silent MP4, ProRes) |
 | | `dodo-srt-fix` | Checks an SRT against the audio, saves "… corrected.srt" in the same format; one-word captions |
 | | `dodo-infographic` | Standalone animated infographic + final still |
-| **develop-with-guna** | `guna-reel` | Vertical 1080×1920 Tanglish reel: keyword-timed scenes, theme colours, real product pages and logos, follow/comment CTA, one-word English captions, patch clips |
-| | `guna-split-reel` | Raw face-cam → 40/60 split-screen reel: real screens on top (story cards, brand footage, settings and website screenshots with a cursor that clicks the option), you below to the shoulders, captions on the seam, comment-keyword CTA. One `reel.json` drives it; works from the Claude mobile app too |
+| **develop-with-guna** | `guna-split-reel` | Raw face-cam → 40/60 split-screen reel: real screens on top (screen recordings, story cards, brand footage, settings and website screenshots with a cursor that clicks the option), you below to the shoulders, captions on the seam, comment-keyword CTA. One `reel.json` drives it; self-contained, works from the Claude mobile app too |
 
 Every skill works the same way: **transcribe → plan (you approve) → build → check → snapshot review → render → deliver** (`brag.mp4`, `brag-sfx-only.mp4`, a poster baked in as frame 0, and `share-copy.txt`).
 
@@ -25,7 +24,7 @@ In Claude Code:
 /plugin install develop-with-guna@guna-video-skills
 ```
 
-Or copy a skill folder into `~/.claude/skills/`. Copy its pack's `shared/` folder next to it too, as `~/.claude/skills/<skill>/../../shared` (the skills look for the kit two levels up).
+Or copy a skill folder into `~/.claude/skills/`. For dodo-video skills, copy the pack's `shared/` folder next to it too, as `~/.claude/skills/<skill>/../../shared` (they look for the kit two levels up). `guna-split-reel` needs nothing else.
 
 ## Requirements
 

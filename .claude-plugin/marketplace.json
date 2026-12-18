@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Video-making skills for Claude Code: Dodo Payments videos and @develop.with.guna reels, built with HyperFrames.",
-    "version": "1.1.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
@@ -16,7 +16,7 @@
     {
       "name": "develop-with-guna",
       "source": "./plugins/develop-with-guna",
-      "description": "Vertical 1080x1920 Tanglish reels for @develop.with.guna: keyword-timed motion graphics, real product pages and logos, follow/comment CTA, one-word English captions, patch clips; plus 40/60 split-screen talking-head reels with real screens, cursor clicks and seam captions."
+      "description": "40/60 split-screen talking-head reels for @develop.with.guna: real screen recordings, screenshots with cursor clicks, story cards and brand footage on top, face below, seam captions, comment CTA."
     }
   ]
 }
