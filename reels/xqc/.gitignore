@@ -1,0 +1,9 @@
+inputs/*
+!inputs/gsap.min.js
+comp/
+outputs/
+thumb/
+*.mp4
+*.wav
+*.jpg
+*.png
