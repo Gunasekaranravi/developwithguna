@@ -1,24 +1,32 @@
 ---
 name: guna-split-reel
-description: Edit a raw talking-head video into a vertical 1080×1920 split-screen reel for @develop.with.guna, exactly like the AI Wrapped reel. The top 40% shows real screens timed to the words (screen recordings, screenshots with a cursor that moves to and clicks the exact option, story cards, the brand's own footage), the bottom 60% shows the speaker down to the shoulders, captions sit on the seam, and it ends with a comment-keyword CTA. Before editing, it analyses the whole video and verifies every input with the user. Use whenever Guna sends a face-cam video and says "edit this video", "edit like the Wrapped video", "split screen", "tutorial reel", "how-to reel" or "/guna-split-reel", including from the Claude mobile app or Claude Code on the web.
+description: Edit a raw talking-head video into a vertical 1080×1920 split-screen reel for @develop.with.guna in the locked light editorial style (xQc AI-game reel, Dec 2026). The top 40% is an off-white page with real screens and b-roll in white rounded cards, timed to the words, and animated cards with black Inter headlines and one red serif italic word; the bottom 60% shows the speaker down to the shoulders, captions sit on the seam, and it ends with a Follow card or a comment-keyword CTA using Guna's own profile photo. No SFX (Guna adds them). Also makes the reel cover and the Instagram caption. Before editing, it analyses the whole video and verifies every input with the user. Use whenever Guna sends a face-cam video and says "edit this video", "edit like the xQc video", "edit like the Wrapped video", "split screen", "tutorial reel", "how-to reel" or "/guna-split-reel", including from the Claude mobile app or Claude Code on the web.
 ---
 
 # develop.with.guna split-screen reel
 
-Turn a raw face-cam video into a reel that looks like the **AI Wrapped reel** (Dec 2026). Its full config is `reel.example.json` in this folder.
+Turn a raw face-cam video into a reel that looks like the **xQc AI-game reel** (Dec 2026). Its full config is `reel.example.json` in this folder, and `examples/xqc_cards_example.py` draws its animated cards.
 
 The skill runs in three phases: **analyse → verify with the user → edit**. Never start editing before phase 2 is signed off.
 
 ## The look (locked: don't ask)
 - **40/60 split.** Screens take the top 768 px; the face takes the bottom 1152 px, framed from just above the hair down to the shoulders. (A 50/50 split that showed only the head was rejected.)
-- **Captions on the seam.** A cyan seam line (#00E5FF) with captions centred on it, 1–3 words per beat, white with a black outline, and the keywords in yellow (#F5FF4A).
+- **Captions on the seam: unchanged.** A cyan seam line (#00E5FF) with captions centred on it, 1–3 words per beat, white with a black outline, and the keywords in yellow (#F5FF4A). Guna said to keep the captions exactly like this; the new style below applies only to the top half.
+- **Top half: light editorial page.** Off-white #F8F8F8, white rounded cards with soft shadows, navy #13234A for buttons and number badges.
+  - **Headlines:** Inter Black, tight tracking, black #0E0E12, with **one** word in Instrument Serif Italic in pure red **#FF0000** (not maroon), e.g. "Can it *scale*?", "Roadmap + *resources*". In reel.json titles and crumbs, `*word*` makes that word red serif.
+  - **Labels:** small spaced uppercase JetBrains Mono, with a navy number chip for steps ("01 SCALABILITY").
+  - **B-roll and footage** sit inside a white rounded card on the page (`video` scenes do this by default), with a small mono label above and a grey "CLIP: <source>" credit below. Screenshots, sites, recordings and result cards also sit on the page in white frames.
+  - **Animated explainer cards** (concepts, comparisons, counters, checklists) are drawn with `scripts/guna_style.py`.
 - **Screens follow the words.** Each scene and each click lands on the word that names it.
-- **Screenshots are never zoomed.** A white cursor glides to the exact button or option and clicks it (press + cyan ripple).
+- **Screenshots are never zoomed.** A dark cursor glides to the exact button or option and clicks it (press + red ripple).
 - **Screen recordings** play muted, trimmed so the action lands on the word, with clicks overlaid if no tap shows.
 - **Real sources only.** Use the real app screens, the real email, the real website and the brand's official footage. Never draw a fake stand-in UI.
-- **"You'll get all of this":** the real result cards, three at a time, popping in one after another.
-- **Ending:** "Want the link?", a comment box typing the keyword, "Post" pulses, then an "I'll DM you the link 📩" pill.
-- **Audio:** the speaker's own voice, mastered to −14 LUFS. SFX come only from the user's sorted folders (see below). No music unless asked.
+- **No extra text on the speaker's intro lines or on cutaways.** No coloured tags like "xQc · streamer", and no joke or meme text (like "LIKE THIS 😂") burned onto a funny clip. If a moment deserves a funny line, give Guna 6–10 text options (English and Tanglish) to add in their own editor.
+- **Cutaways:** a funny or key moment from the b-roll can play full screen for 2–3 s with its own audio (`overlay` scene) while the face freezes; build the face track with the freeze and the clip's audio spliced in.
+- **Endings** (light cards, both use Guna's own profile photo from `assets/avatar.jpg`, never a letter):
+  - **Follow:** "Roadmap + *resources*" over a profile card for develop.with.guna; the cursor clicks the navy **Follow** on the word "follow" and it flips to "Following ✓".
+  - **Comment keyword:** a title like "Craziest AI *prompt?*", a comment box typing the keyword with a red "Post", then a navy pill ("Comment it 👇" or "I'll DM you the link 📩").
+- **Audio:** the speaker's own voice (plus a cutaway's own clip audio), mastered to −14 LUFS. **No SFX and no music:** Guna adds those in their external editor. Leave `"sfx": []`.
 
 ---
 
@@ -40,14 +48,16 @@ From these, work out:
    - List the mis-heard words (for example, "charge button" → ChatGPT, "rap" → WRAPPED, "Spotify app" → Spotify Wrapped).
 4. **Beats:** split the talk into beats: hook, what it is, the steps (each "go to / click / open / export / upload"), the result, and the CTA. For each beat note its start time and keyword.
 5. **What each beat needs on top:** for each beat decide the best source:
+   - an **animated card** (guna_style) for a concept, a list, a number or a comparison;
    - a **recording** when motion explains it;
    - a **screen** (screenshot + click) when one click does;
    - a **site** for a website;
    - a **card** for result or story cards;
-   - a **video** for official brand footage;
+   - a **video** for official brand footage or a creator's clip (in a white card);
+   - an **overlay** cutaway for one funny or key moment, full screen;
    - a **row** for "you'll get all this";
-   - the **cta** for the ending.
-6. **CTA:** the comment keyword the speaker says (it's often mis-heard) and the promise ("I'll send it to you").
+   - the **follow** card or the **cta** comment box for the ending.
+6. **CTA:** does the speaker ask to follow, to comment a keyword, or both? Note the exact words and times ("follow pannunga" → follow card; "comment pannunga" → comment box).
 7. **Privacy risks:** emails, names, tokens and download links that would show in the screens.
 
 ## Phase 2: Brief and verify (one round, before any editing)
@@ -63,9 +73,10 @@ Then ask, in a single message (use AskUserQuestion for the choices, free text fo
 2. **Each "need" row:** send the screen recording or screenshot, and say which button gets clicked. On desktop, offer to capture it yourself in their signed-in Chrome (look and scroll only, never press Export, Save, Delete or similar). For an email, use the Gmail connector to find it.
 3. **Brand footage:** name the source. Prefer the brand's newsroom media kit over YouTube, and state the kit's usage terms, the filename and the size. Download only on a yes, and add a "Footage: <brand>" credit.
 4. **Result cards:** which images to show for "you'll get all this" (6 is a good number: two rows of 3).
-5. **CTA keyword and DM line**, spelled exactly.
-6. **SFX:** is the sorted SFX folder available (desktop: `Movies/Assets/SFX/animation/`)? If not, the reel has no SFX.
+5. **Ending:** Follow card, comment keyword, or both? The keyword and pill line, spelled exactly.
+6. **Script:** if Guna has the script written down, ask them to paste it. Matching a script to word times takes minutes; transcribing Tamil accurately on a cloud CPU takes about an hour.
 7. **Trim** the dead air at the start or end? And the output name.
+Don't ask about SFX: there are none.
 
 **Verify every input before building:**
 - **Files:** each one opens (`ffprobe`). Screenshots are sharp enough (at least 800 px wide). Each recording is long enough for its beat.
@@ -87,43 +98,53 @@ Then ask, in a single message (use AskUserQuestion for the choices, free text fo
    ffmpeg -y -i raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k ../<slug>.mp4
    ```
 5. **Deliver:** send `<slug>.mp4` with a short list of what's on screen at each beat. For changes, edit `reel.json`, re-run steps 2–4 and save the result as `<slug>-v2.mp4`, `-v3`, and so on. Never overwrite the raw video or an earlier version.
+6. **Cover:** once the reel is approved, offer a cover. Suggest 5–8 hooks of 3–5 words (English first, a few Tanglish), then build the chosen one:
+   ```bash
+   ffmpeg -ss <t> -i inputs/raw.mp4 -frames:v 1 face.png      # an expressive frame of the speaker
+   ffmpeg -ss <t> -i inputs/clip.mp4 -frames:v 1 clip.png     # the most surprising b-roll moment
+   python3 <this skill>/scripts/make_cover.py --face face.png --clip clip.png --lines "HE BUILT|A GAME BY" \
+       --accent talking --emoji 🎮 --chip "xQc × AI" --label "NO CODE. JUST TALKING." --pill "Live on stream" --out <slug>-cover.png
+   ```
+   Look at `<slug>-cover-grid.png` (the profile-grid crop): the headline, clip and face must all be inside it. Send the cover PNG.
+7. **Instagram caption** (when asked): Tanglish, the hook line first, the key points as short numbered lines, then "follow pannunga 👉 @develop.with.guna" and the comment ask, 8–13 hashtags, plus a short version. Credit any creator's clip ("🎥 Clip: <name>").
 
 ## reel.json
 ```jsonc
 {
-  "face": "inputs/raw.mp4", "duration": 25.0, "face_offset": -190, "face_media_start": 0,
-  "accent": "#00E5FF", "keyword_color": "#F5FF4A", "avatar_letter": "G",
+  "face": "inputs/face.mp4", "duration": 74.5, "face_offset": -390, "face_media_start": 0,
+  // optional overrides; by default the skill's assets/ are used: "avatar": "inputs/avatar.jpg", "serif": "...ttf", "gsap": "...js"
   "scenes": [
-    {"type": "video", "src": "inputs/brand.mp4", "start": 0, "end": 2, "tag": "Spotify Wrapped", "tag_bg": "#1ED760", "credit": "Footage: Spotify"},
-    {"type": "card", "img": "inputs/cards/c01.png", "start": 2, "end": 4.3},             // 9:16 card on a blurred copy of itself; under 0.5 s = quick flick
-    {"type": "recording", "src": "inputs/export.mp4", "start": 12.5, "end": 14.3, "media_start": 3.2,
-       "crumb": "Data controls › *Export data", "clicks": [{"xy": [1234, 346], "at": 13.05}]},   // muted; xy in the recording's own pixels; any number of clicks
+    {"type": "video", "src": "inputs/clip.mp4", "media_start": 50, "start": 16.8, "end": 23.8,
+       "label": "No coding background", "credit": "Clip: xQc"},                          // in a white card; "full": true fills the top half
+    {"type": "overlay", "src": "inputs/insert.mp4", "start": 3.44, "end": 5.94},       // full-screen cutaway; its audio is already in face.mp4
+    {"type": "video", "src": "inputs/g5.mp4", "start": 42.4, "end": 49.6, "full": true},   // an animated card from guna_style
     {"type": "screen", "img": "inputs/settings.jpg", "start": 10.2, "end": 12.5,
        "crumb": "ChatGPT › Settings › *Data controls", "click": [85, 588], "click_at": 11.84},    // click = pixel in the ORIGINAL screenshot
+    {"type": "recording", "src": "inputs/export.mp4", "start": 12.5, "end": 14.3, "media_start": 3.2,
+       "crumb": "Data controls › *Export data", "clicks": [{"xy": [1234, 346], "at": 13.05}]},   // muted; xy in the recording's own pixels
     {"type": "site", "img": "inputs/site.png", "url": "example.com", "start": 16.1, "end": 18.6,
        "click": [1314, 343], "click_at": 17.1, "chip": "export.zip ✓"},
+    {"type": "card", "img": "inputs/cards/c01.png", "start": 2, "end": 4.3},             // 9:16 card on a blurred copy of itself
     {"type": "row", "start": 18.6, "end": 21.3, "waves": [[18.64, ["a.png", "b.png", "c.png"]], [19.95, ["d.png", "e.png", "f.png"]]]},
-    {"type": "cta", "start": 21.3, "end": 25, "title": "Want the link?", "word": "WRAPPED", "type_at": 22.9, "dm": "I'll DM you the link 📩", "dm_at": 23.95}
+    {"type": "follow", "start": 66.3, "end": 71.3, "title": "Roadmap + *resources*", "handle": "develop.with.guna",
+       "sub": "Coming in my next video", "follow_at": 70.34},
+    {"type": "cta", "start": 71.3, "end": 74.5, "title": "Craziest AI *prompt?*", "word": "make me a game", "type_at": 72.2,
+       "dm": "Comment it 👇", "dm_at": 73.6}
   ],
-  "captions": [[0.0, "There's a"], [0.38, "*Wrapped"]],   // *word = keyword colour; a leading * colours the whole beat
+  "captions": [[0.0, "We've all"], [0.38, "*Wrapped"]],   // *word = keyword colour; a leading * colours the whole beat
   "caption_ends": {"8.8": 9.6},                            // hold a beat longer before a pause
-  "sfx": [{"file": "inputs/sfx/pop.mp3", "at": 4.3, "onset": 0.13, "vol": 0.45}]
+  "sfx": []                                                // always empty: Guna adds SFX
 }
 ```
-- **Scenes** must cover the whole duration with no gaps; the top half is dark wherever nothing plays.
+- **Scenes** must cover the whole duration with no gaps.
 - **Captions:** 1–3 words per beat, starting on the first word's time. Each holds until the next (at most 1.2 s); use `caption_ends` to hold one longer.
-- **SFX:** use only files from the user's sorted folders (`Movies/Assets/SFX/animation/<NN type>/`):
-  - "01 Pop in" goes on card changes and the DM pill;
-  - "03 Slide from left" goes on scene changes;
-  - a drop or cork goes where a file lands;
-  - "15 Click" goes on cursor clicks.
-
-  If a folder is empty, leave those beats silent and say so. `onset` is the silence before the hit (`ffmpeg -af silencedetect=noise=-40dB:d=0.02`).
+- **Animated cards:** write a small script per reel with `scripts/guna_style.py` (`intro`, `headline`, `label`, `card`, `pillc`, `check`, `write`), copying from `examples/xqc_cards_example.py`; `broll()` renders a clip in a white card if you'd rather pre-render it. Render each to `inputs/gN.mp4` (1080×768, 30 fps) and place it as a `video` scene with `"full": true`. Look at the last frame of each before building.
 
 ## On mobile (Claude app / Claude Code on the web)
-The cloud session can't reach the user's Mac, Chrome or SFX folder:
+The cloud session can't reach the user's Mac or Chrome:
 - **Inputs:** the raw video, recordings and screenshots come in through a private working repo (not this skills repo), under `<slug>/inputs/`, or as chat attachments. GitHub's upload limit is 25 MB, so ask for a smaller export if needed.
 - **Screens:** phone screen recordings and screenshots work. Find the click pixels on them yourself.
-- **SFX:** none unless they upload the few sounds they want.
+- **SFX:** none (Guna adds them).
 - **Tools:** check for `ffmpeg`, Python 3 and Node 20+; on Debian/Ubuntu install with `sudo apt-get install -y ffmpeg`. `npx hyperframes` fetches itself.
-- **Delivery:** commit `<slug>.mp4` to `outputs/` on a branch of the working repo (`git add -f` if MP4s are ignored) and give them the link.
+- **Delivery:** send the MP4 and the cover straight into the chat (SendUserFile) and keep the project local. **Never push raw videos or reels to a public repo** (this skills repo is public); only code, if asked. Remind Guna to download the files, because the cloud session gets wiped.
+- **Fonts:** Inter and JetBrains Mono come from the system (`/usr/share/fonts`); Instrument Serif and GSAP are bundled in `assets/` because the font and CDN hosts may be blocked.

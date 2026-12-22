@@ -4,14 +4,14 @@
     "name": "Guna (@develop.with.guna)"
   },
   "metadata": {
-    "description": "guna-split-reel: edit any face-cam video into a 40/60 split-screen reel like the AI Wrapped reel.",
-    "version": "3.0.0"
+    "description": "guna-split-reel: edit any face-cam video into a 40/60 split-screen reel in the locked light editorial style.",
+    "version": "3.1.0"
   },
   "plugins": [
     {
       "name": "develop-with-guna",
       "source": "./plugins/develop-with-guna",
-      "description": "Edit a raw face-cam video into a 40/60 split-screen reel like the AI Wrapped reel: real screen recordings and screenshots with cursor clicks on top, you below, seam captions, comment CTA. Analyses the video and verifies every input with you before editing."
+      "description": "Edit a raw face-cam video into a 40/60 split-screen reel: real screens, b-roll and animated cards on a light editorial top half, you below, seam captions, Follow or comment ending with your photo, no SFX. Also makes the cover. Analyses the video and verifies every input with you first."
     }
   ]
 }
