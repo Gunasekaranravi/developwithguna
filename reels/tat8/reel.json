@@ -1,0 +1,109 @@
+{
+ "face": "inputs/face.mp4",
+ "duration": 12.88,
+ "face_offset": -380,
+ "face_media_start": 0,
+ "accent": "#00E5FF",
+ "keyword_color": "#F5FF4A",
+ "avatar_letter": "G",
+ "gsap": "inputs/gsap.min.js",
+ "scenes": [
+  {
+   "type": "video",
+   "src": "inputs/map.mp4",
+   "start": 0,
+   "end": 3.68
+  },
+  {
+   "type": "video",
+   "src": "inputs/years.mp4",
+   "start": 3.68,
+   "end": 7.18
+  },
+  {
+   "type": "video",
+   "src": "inputs/tease.mp4",
+   "start": 7.18,
+   "end": 10.0
+  },
+  {
+   "type": "follow",
+   "start": 10.0,
+   "end": 12.88,
+   "title": "Want Part 2?",
+   "handle": "develop.with.guna",
+   "sub": "Follow so you don't miss it",
+   "follow_at": 10.34
+  }
+ ],
+ "captions": [
+  [
+   0.04,
+   "A team, right now,"
+  ],
+  [
+   0.62,
+   "in the *ATLANTIC *OCEAN"
+  ],
+  [
+   1.9,
+   "is pulling out a *CABLE"
+  ],
+  [
+   2.7,
+   "from the seabed."
+  ],
+  [
+   3.73,
+   "That *CABLE has been"
+  ],
+  [
+   4.38,
+   "almost *20 *YEARS"
+  ],
+  [
+   5.39,
+   "in the *ATLANTIC *OCEAN"
+  ],
+  [
+   6.25,
+   "underwater."
+  ],
+  [
+   7.25,
+   "Before we find out"
+  ],
+  [
+   8.35,
+   "what it is,"
+  ],
+  [
+   8.74,
+   "for more"
+  ],
+  [
+   9.01,
+   "*INTERESTING content"
+  ],
+  [
+   10.02,
+   "follow *OUR *PAGE"
+  ]
+ ],
+ "caption_ends": {
+  "0.04": 0.62,
+  "0.62": 1.9,
+  "1.9": 2.7,
+  "2.7": 3.66,
+  "3.73": 4.38,
+  "4.38": 5.39,
+  "5.39": 6.25,
+  "6.25": 7.18,
+  "7.25": 8.35,
+  "8.35": 8.74,
+  "9.01": 10.02,
+  "10.02": 11.6,
+  "8.74": 9.01
+ },
+ "sfx": []
+}
